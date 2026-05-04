@@ -72,6 +72,7 @@ public final class MethodCallHandlerImpl implements MethodCallHandler {
    * <p>Always calls {@code result#success}.
    */
   @Override
+  @SuppressWarnings("unchecked")
   public void onMethodCall(@NonNull MethodCall call, @NonNull Result result) {
     try {
       String action = convertAction((String) call.argument("action"));
@@ -155,6 +156,7 @@ public final class MethodCallHandlerImpl implements MethodCallHandler {
     }
   }
 
+  @SuppressWarnings("unchecked")
   private static Bundle convertArguments(Map<String, ?> arguments) {
     Bundle bundle = new Bundle();
     if (arguments == null) {
@@ -193,6 +195,7 @@ public final class MethodCallHandlerImpl implements MethodCallHandler {
     return bundle;
   }
 
+  @SuppressWarnings("unchecked")
   private static Bundle convertArrayArguments(Map<String, ?> arrayArguments) {
     Bundle bundle = new Bundle();
     if (arrayArguments == null) {
@@ -242,7 +245,7 @@ public final class MethodCallHandlerImpl implements MethodCallHandler {
     if (!(value instanceof ArrayList)) {
       return false;
     }
-    ArrayList list = (ArrayList) value;
+    ArrayList<?> list = (ArrayList<?>) value;
     for (Object o : list) {
       if (!(o == null || type.isInstance(o))) {
         return false;
@@ -255,7 +258,7 @@ public final class MethodCallHandlerImpl implements MethodCallHandler {
     if (!(value instanceof Map)) {
       return false;
     }
-    Map map = (Map) value;
+    Map<?, ?> map = (Map<?, ?>) value;
     for (Object key : map.keySet()) {
       if (!(key == null || key instanceof String)) {
         return false;
